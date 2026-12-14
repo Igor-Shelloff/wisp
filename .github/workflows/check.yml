@@ -1,0 +1,41 @@
+name: Wisp
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+      - run: npm ci
+        working-directory: frontend
+      - name: Generate frontend bindings
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force frontend/dist | Out-Null
+          New-Item -ItemType File -Force frontend/dist/.gitkeep | Out-Null
+          wails generate module
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - run: python -B scripts/check_locales.py
+      - run: npm run check
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: python -B scripts/test_ui.py
+      - name: Build both Linux mailbox binaries
+        shell: pwsh
+        run: ./scripts/build-relay.ps1
+      - run: python -B internal/ssh/test_enroll.py
+      - run: python -B scripts/test_server_recovery.py
+      - run: go vet ./...
+      - run: go test ./...
+      - run: wails build -trimpath -s

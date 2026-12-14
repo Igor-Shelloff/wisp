@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+
+  --canvas: #f6f8fc;
+  --surface: #ffffff;
+  --raised: #e9eef8;
+
+  --line: #d5ddec;
+  --line-strong: #64748b;
+
+  --fg: #0b1220;
+  --muted: #475569;
+
+  --accent: #0e7490;
+  --ok: #047857;
+  --warn: #b45309;
+  --danger: #b91c1c;
+
+  --ok-soft: #ecfdf5;
+  --warn-soft: #fffbeb;
+  --warn-line: #fcd34d;
+  --danger-soft: #fef2f2;
+
+  --mine-from: #2865b9;
+  --mine-to: #5156cc;
+  --on-mine: #ffffff;
+
+  --key: #6d28d9;
+
+  --size-touch: 2.75rem;
+}
+
+.dark {
+  --canvas: #090f1d;
+  --surface: #10182a;
+  --raised: #1d2c46;
+
+  --line: #22304a;
+  --line-strong: #5b6b8c;
+
+  --fg: #f1f5f9;
+  --muted: #a0b2ce;
+
+  --accent: #58d8f6;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+
+  --ok-soft: #0b2a22;
+  --warn-soft: #2a1d10;
+  --warn-line: #6b4a14;
+  --danger-soft: #2d1316;
+
+  --mine-from: #2865b9;
+  --mine-to: #5156cc;
+  --on-mine: #ffffff;
+
+  --key: #a78bfa;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-danger-soft: var(--danger-soft);
+  --color-mine-from: var(--mine-from);
+  --color-mine-to: var(--mine-to);
+  --color-on-mine: var(--on-mine);
+  --color-key: var(--key);
+}
+
+@theme {
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-bubble: 1rem;
+  --radius-pill: 9999px;
+
+  --spacing-inset: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-stack: 0.65rem;
+
+  --font-sans: "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@utility touch {
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+@layer base {
+  :where(button, a[href], select, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility focus-inset {
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+  *,*::before,*::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+button:enabled, select:enabled, summary { cursor:pointer; }
+button:disabled { opacity:.58; }
+@media (max-width:1050px), (max-height:680px) {
+  :root { --spacing-gutter:1rem; --spacing-inset:.8rem; --spacing-stack:.5rem; --size-touch:2.5rem; }
+}

@@ -1,0 +1,81 @@
+Wisp Source Available License 1.0
+
+Copyright (c) 2026 Igor Shilov
+Original project: Wisp
+Project URL: https://github.com/Igor-Shelloff/wisp
+
+1. Scope and ownership
+
+This license covers the Wisp software, documentation and assets supplied
+under it by their rights holders (the "Software"). A "Modified Version"
+is a work that modifies the Software or incorporates copyrightable parts
+of it. These terms apply to source code and binaries.
+
+Igor Shilov retains the rights to his original work. Contributors retain
+their rights to their own original contributions. No ownership is
+transferred by this license. Each rights holder grants the permissions
+below for the material they have the right to license.
+
+2. Permissions
+
+Subject to these terms, you may use, copy, study, modify, build and run the
+Software and Modified Versions free of charge. Individuals and organizations,
+including commercial companies, may use them internally for their own
+operations and make them available to their personnel. You may redistribute
+the Software and Modified Versions to others free of charge under this
+license. Private modifications do not have to be published.
+
+3. Restrictions on sale and paid services
+
+Unless separately authorized in writing by the applicable rights holders,
+you may not, directly or indirectly,
+
+(a) sell, rent, sublicense for a fee or otherwise charge for a copy of the
+Software or a Modified Version, or for the right to use either of them,
+
+(b) include either in a paid product, subscription or bundle distributed
+to others, even if the Software is advertised as a free component, or
+
+(c) offer either to third parties as a paid hosted or managed service or
+make access to its functionality a benefit of a paid offering.
+
+An internal deployment for your own business is allowed even if your
+business earns revenue. Paying staff or contractors for development,
+installation or support is allowed when the payment is for their work and
+does not disguise a charge for the Software, a copy or access to it.
+
+4. Redistribution and attribution
+
+When redistributing copies, including Modified Versions, you must supply
+this license in full, preserve copyright, attribution and third-party
+notices, and identify the original project and author in a reasonably
+visible place in the application or its accompanying documentation. Use this credit
+or its equivalent.
+
+    Based on Wisp by Igor Shilov — https://github.com/Igor-Shelloff/wisp
+
+For a Modified Version, clearly identify it as modified, state who
+modified it, and summarize the material changes. Pass on the Software and
+Modified Versions under these same terms. You may not impose terms that
+remove the recipients' permissions or the restrictions in this license.
+
+5. Names and third-party material
+
+This license does not grant trademark rights. You may accurately identify
+the original project. Do not present a fork as an official Wisp release
+or imply endorsement by the original author.
+
+Third-party components remain subject to their own licenses. See
+THIRD_PARTY_NOTICES.txt. These conditions do not restrict rights granted
+independently by those licenses or rights you have under applicable law.
+
+6. Termination and warranty
+
+The permissions granted to you terminate if you breach these terms.
+Compliant recipients of copies retain their own permissions.
+
+To the extent permitted by law, the Software is provided "as is", without
+warranties of any kind, express or implied, including merchantability,
+fitness for a particular purpose and non-infringement. To the extent
+permitted by law, the authors and rights holders are not liable for claims,
+losses or damages arising from the Software or its use.

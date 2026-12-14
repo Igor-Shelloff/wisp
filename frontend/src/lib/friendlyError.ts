@@ -1,0 +1,56 @@
+type Translate = (key: any, params?: Record<string, string | number>) => string;
+
+const rules: Array<{ test: RegExp; key: string }> = [
+  { test: /cannot decrypt|data unreadable|keys file is corrupt/i, key: 'err_data_unreadable' },
+  { test: /startup task/i, key: 'err_autostart' },
+  { test: /not built into this wisp/i, key: 'err_relay_not_built' },
+  { test: /unsupported server architecture/i, key: 'err_relay_arch' },
+  { test: /server is not configured yet/i, key: 'err_relay_noserver' },
+  { test: /file is too large for offline/i, key: 'err_file_offline' },
+  { test: /message too long/i, key: 'err_msg_too_long' },
+  { test: /not connected/i, key: 'err_not_connected' },
+  { test: /administrator key is missing/i, key: 'err_channel_adminkey' },
+  { test: /only the administrator can do this/i, key: 'err_channel_admin_only' },
+  { test: /channel name required/i, key: 'err_channel_name' },
+  { test: /only the channel owner/i, key: 'err_channel_owner' },
+  { test: /channel is not active/i, key: 'err_channel_inactive' },
+  { test: /only channel publishers/i, key: 'err_channel_publish' },
+  { test: /too many editors/i, key: 'err_channel_editors' },
+  { test: /file is too large for a channel/i, key: 'err_channel_file' },
+  { test: /group name required/i, key: 'err_group_name' },
+  { test: /add at least one member/i, key: 'err_group_members' },
+  { test: /too many members/i, key: 'err_group_toomany' },
+  { test: /unknown contact/i, key: 'err_group_unknown_contact' },
+  { test: /peer key is not trusted/i, key: 'err_group_key' },
+  { test: /only the group creator/i, key: 'err_group_creator' },
+  { test: /group is not active/i, key: 'err_group_inactive' },
+  { test: /file is too large for a group/i, key: 'err_group_file' },
+  { test: /creator cannot leave/i, key: 'err_group_creator_leave' },
+  { test: /creator cannot be removed/i, key: 'err_group_creator_remove' },
+  { test: /host and password required|name required/i, key: 'err_fields' },
+  { test: /invalid device request|invalid device signature|invalid device (public )?key|invalid registration ID|invalid peer ID/i, key: 'err_request_invalid' },
+  { test: /registration request expired|device registration incomplete/i, key: 'err_request_expired' },
+  { test: /invitation expired/i, key: 'err_expired_invitation' },
+  { test: /invalid invitation signature|invitation mismatch|invalid administrator signature|grant is for another device|invalid registration format/i, key: 'err_wrong_invitation' },
+  { test: /device request already pending/i, key: 'err_device_pending' },
+  { test: /identity is bound to another device|device already registered|device key already registered/i, key: 'err_device_bound' },
+  { test: /device revoked|registration no longer valid|device record mismatch/i, key: 'err_device_revoked' },
+  { test: /sudo: .*password|python3: command not found/i, key: 'err_need_ssh_rights' },
+  { test: /device registration:|unexpected device registration result/i, key: 'err_registrar' },
+  { test: /administrator|create TUN|wintun/i, key: 'err_admin' },
+  { test: /already running|listen udp/i, key: 'err_already_running' },
+  { test: /HOST KEY MISMATCH/i, key: 'err_host_key_changed' },
+  { test: /host key rejected/i, key: 'err_host_key_rejected' },
+  { test: /wrong password or corrupted token/i, key: 'err_token_password' },
+  { test: /password required/i, key: 'err_token_pin' },
+  { test: /invalid token format|token has no config|base64|json:/i, key: 'err_token_format' },
+  { test: /unable to authenticate|permission denied|no supported methods/i, key: 'err_auth' },
+  { test: /refused|timeout|no route|unreachable|dial tcp|could not obtain SSH host key/i, key: 'err_unreachable' },
+  { test: /not bindable|wait for IP/i, key: 'err_tunnel_slow' },
+];
+
+export function friendlyError(raw: string, tr: Translate): { text: string; detail: string } {
+  const detail = String(raw ?? '').trim();
+  const rule = rules.find((r) => r.test.test(detail));
+  return { text: tr(rule ? rule.key : 'err_generic'), detail };
+}
